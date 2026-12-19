@@ -1,0 +1,58 @@
+{
+  "name": "dsh-dma-master",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "DMA 视觉军师 — 把画面里的“说不清哪里怪”听成大白话，再给能动手改的方案。",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DANK1NG66678/dsh-art-01.git"
+  },
+  "homepage": "https://github.com/DANK1NG66678/dsh-art-01#readme",
+  "bugs": {
+    "url": "https://github.com/DANK1NG66678/dsh-art-01/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "plugin",
+    "art-direction",
+    "visual-design"
+  ],
+  "dependencies": {
+    "@deepseek-ai/schemastery": "^3.18.1"
+  },
+  "icon": "icon.svg",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale",
+    "icon.svg",
+    "knowledge",
+    "README.md",
+    "LICENSE",
+    "docs"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}
